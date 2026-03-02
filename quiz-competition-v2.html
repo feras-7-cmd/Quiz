@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسابقة الذكاء ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#F5C518;--gold2:#c9a00a;--dark:#08080e;--dark2:#10101a;--dark3:#181826;--card:#13131f;--accent:#6d28d9;--accent2:#8b5cf6;--accent3:#c4b5fd;--green:#22c55e;--red:#ef4444;--orange:#f97316;--text:#eeeeff;--text2:#7070a0;--double:#f59e0b;--triple:#ec4899}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%,rgba(109,40,217,.35),transparent),
+    radial-gradient(ellipse 40% 30% at 90% 90%,rgba(245,197,24,.08),transparent),
+    radial-gradient(ellipse 30% 40% at 10% 60%,rgba(236,72,153,.06),transparent)}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(139,92,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.03) 1px,transparent 1px);
+  background-size:50px 50px}
+.app{position:relative;z-index:1}
+.screen{display:none;min-height:100vh;padding:20px;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+
+/* LOGO */
+.logo{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--accent2),var(--gold));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin-bottom:6px;animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid rgba(139,92,246,.18);border-radius:22px;padding:28px;width:100%;max-width:650px;margin-bottom:18px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.card-title{font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:9px}
+
+/* INPUTS */
+input,textarea,select{width:100%;background:var(--dark3);border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:13px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.95rem;margin-bottom:12px;outline:none;direction:rtl;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+input::placeholder,textarea::placeholder{color:var(--text2)}
+textarea{resize:vertical;min-height:70px}
+label.lbl{display:block;font-size:.8rem;color:var(--text2);margin-bottom:4px;margin-top:2px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 24px;border-radius:12px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;transition:all .18s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;width:100%;font-size:1.05rem;padding:15px;box-shadow:0 4px 20px rgba(109,40,217,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(109,40,217,.55)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:900}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(245,197,24,.4)}
+.btn-outline{background:transparent;border:1px solid rgba(139,92,246,.4);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent2);background:rgba(139,92,246,.09)}
+.btn-sm{padding:8px 15px;font-size:.82rem;border-radius:9px}
+.btn-danger{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.28)}
+.btn-danger:hover{background:rgba(239,68,68,.22)}
+.btn-success{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.28)}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
+.w-full{width:100%}
+.mt12{margin-top:12px}
+.mt20{margin-top:20px}
+.mb12{margin-bottom:12px}
+.tc{text-align:center}
+.muted{color:var(--text2);font-size:.85rem}
+hr.divider{border:none;border-top:1px solid rgba(139,92,246,.12);margin:18px 0}
+
+/* ===== LANDING ===== */
+#screen-landing{justify-content:center;gap:16px}
+.hero{text-align:center;max-width:480px;margin-bottom:16px}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:3.2rem;font-weight:900;line-height:1.1;margin-bottom:14px}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);font-size:1rem;line-height:1.9;margin-bottom:26px}
+.btn-group{display:flex;flex-direction:column;gap:11px;width:100%;max-width:380px}
+.features-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.feat-chip{background:var(--dark3);border:1px solid rgba(139,92,246,.2);border-radius:30px;padding:6px 14px;font-size:.8rem;color:var(--text2)}
+
+/* ===== DAYS GRID ===== */
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.day-btn{padding:14px 10px;border-radius:14px;border:1px solid rgba(139,92,246,.18);background:var(--dark3);color:var(--text);font-family:'Cairo',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;text-align:center;transition:all .2s}
+.day-btn:hover{border-color:var(--accent2);background:rgba(139,92,246,.1);transform:translateY(-2px)}
+.day-btn.has-q{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.04)}
+.day-btn.has-q .day-dot{background:var(--green)}
+.day-btn.partial-q{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04)}
+.day-btn.partial-q .day-dot{background:var(--double)}
+.day-btn.today-d{border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,197,24,.2)}
+.day-num{font-size:1.4rem;font-weight:900;color:var(--accent2)}
+.day-qcount{font-size:.7rem;color:var(--text2);margin-top:3px}
+.day-dot{width:7px;height:7px;border-radius:50%;background:var(--text2);margin:7px auto 0;transition:background .2s}
+
+/* ===== QUESTION LIST IN EDITOR ===== */
+.q-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.q-list-item{background:var(--dark3);border:1px solid rgba(139,92,246,.18);border-radius:11px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .18s}
+.q-list-item:hover{border-color:var(--accent2)}
+.q-list-item.active{border-color:var(--accent2);background:rgba(139,92,246,.1)}
+.q-list-item .qnum{width:30px;height:30px;border-radius:8px;background:rgba(139,92,246,.18);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:var(--accent2);flex-shrink:0}
+.q-list-item .qtitle{flex:1;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-list-item .qstatus{font-size:.72rem;padding:2px 9px;border-radius:20px}
+.q-done{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.2)}
+.q-empty{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.18)}
+.opts-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.opt-wrap{position:relative}
+.opt-wrap input{margin-bottom:0}
+.opt-lbl{position:absolute;top:50%;right:13px;transform:translateY(-50%);font-size:.78rem;color:var(--text2);pointer-events:none}
+
+/* ===== TIMER CIRCLE ===== */
+.timer-wrap{position:relative;width:160px;height:160px;margin:0 auto 16px;flex-shrink:0}
+.timer-wrap svg{width:160px;height:160px;transform:rotate(-90deg)}
+.t-bg{fill:none;stroke:rgba(139,92,246,.12);stroke-width:9}
+.t-bar{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-dasharray:452;stroke-dashoffset:0;transition:stroke-dashoffset .85s linear,stroke .4s}
+.timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Tajawal',sans-serif;font-size:2.8rem;font-weight:900;color:var(--gold);text-align:center;line-height:1}
+.timer-num small{display:block;font-size:.78rem;color:var(--text2);font-family:'Cairo',sans-serif;font-weight:600}
+
+/* ===== PROGRESS BAR ===== */
+.quiz-progress-wrap{width:100%;max-width:640px;margin-bottom:18px}
+.quiz-progress-bar{height:4px;background:var(--dark3);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .4s}
+.q-counter{font-size:.82rem;color:var(--text2);text-align:center}
+
+/* ===== POWER-UP BADGE ===== */
+.powerup-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:900;margin-bottom:14px}
+.powerup-double{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:var(--double)}
+.powerup-triple{background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.4);color:var(--triple)}
+.powerup-normal{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--accent2)}
+
+/* ===== QUIZ SCREEN ===== */
+#screen-quiz{justify-content:flex-start;padding-top:24px}
+.quiz-top{text-align:center;width:100%;max-width:640px}
+.quiz-day-badge{display:inline-block;background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.25);color:var(--gold);padding:5px 16px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:14px}
+.quiz-question{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:700;text-align:center;line-height:1.6;margin-bottom:24px;padding:0 8px}
+.options-list{width:100%;max-width:600px;display:flex;flex-direction:column;gap:10px}
+.opt-choice{background:var(--card);border:2px solid rgba(139,92,246,.18);border-radius:14px;padding:15px 20px;cursor:pointer;font-size:1rem;font-weight:600;transition:all .18s;display:flex;align-items:center;gap:13px}
+.opt-choice:hover:not(.disabled){border-color:var(--accent2);background:rgba(139,92,246,.09);transform:translateX(4px)}
+.opt-letter{width:34px;height:34px;border-radius:9px;background:rgba(139,92,246,.14);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent2);flex-shrink:0;font-size:.85rem}
+.opt-choice.selected{border-color:var(--accent2);background:rgba(139,92,246,.13)}
+.opt-choice.correct{border-color:var(--green);background:rgba(34,197,94,.09)}
+.opt-choice.correct .opt-letter{background:rgba(34,197,94,.18);color:#4ade80}
+.opt-choice.wrong{border-color:var(--red);background:rgba(239,68,68,.09)}
+.opt-choice.wrong .opt-letter{background:rgba(239,68,68,.18);color:#f87171}
+.opt-choice.disabled{cursor:default}
+
+/* ===== RESULT MINI (between questions) ===== */
+.mini-result{width:100%;max-width:600px;padding:16px 20px;border-radius:16px;display:flex;align-items:center;gap:14px;margin-top:14px;animation:slideUp .3s ease}
+.mini-result.correct-r{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3)}
+.mini-result.wrong-r{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25)}
+.mini-result .mr-icon{font-size:2rem}
+.mini-result .mr-pts{font-family:'Tajawal',sans-serif;font-size:1.6rem;font-weight:900;color:var(--gold)}
+.mini-result .mr-msg{font-size:.88rem;color:var(--text2);margin-top:2px}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== DAY SUMMARY ===== */
+#screen-day-summary{justify-content:center}
+.summary-card{max-width:500px;width:100%;text-align:center}
+.summary-score-big{font-family:'Tajawal',sans-serif;font-size:4rem;font-weight:900;color:var(--gold);line-height:1}
+.summary-sub{color:var(--text2);font-size:.95rem;margin:8px 0 20px}
+.summary-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.stat-box{background:var(--dark3);border-radius:14px;padding:14px 10px;text-align:center}
+.stat-num{font-family:'Tajawal',sans-serif;font-size:1.7rem;font-weight:900;color:var(--accent2)}
+.stat-lbl{font-size:.72rem;color:var(--text2);margin-top:4px}
+.pu-used{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.pu-chip{padding:5px 14px;border-radius:20px;font-size:.78rem;font-weight:700}
+
+/* ===== POWERUP SELECT ===== */
+.pu-select-wrap{width:100%;max-width:600px;margin-bottom:16px}
+.pu-select-title{font-size:.82rem;color:var(--text2);text-align:center;margin-bottom:10px}
+.pu-options{display:flex;gap:10px;justify-content:center}
+.pu-btn{padding:10px 20px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:700;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pu-btn .pu-icon{font-size:1.5rem}
+.pu-btn .pu-txt{font-size:.72rem}
+.pu-btn.normal-pu{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.25);color:var(--accent2)}
+.pu-btn.double-pu{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--double)}
+.pu-btn.triple-pu{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3);color:var(--triple)}
+.pu-btn:hover{transform:scale(1.05)}
+.pu-btn.selected-pu{border-width:2px}
+.pu-btn.normal-pu.selected-pu{border-color:var(--accent2);box-shadow:0 0 12px rgba(139,92,246,.3)}
+.pu-btn.double-pu.selected-pu{border-color:var(--double);box-shadow:0 0 12px rgba(245,158,11,.3)}
+.pu-btn.triple-pu.selected-pu{border-color:var(--triple);box-shadow:0 0 12px rgba(236,72,153,.3)}
+.pu-btn.used-pu{opacity:.4;cursor:not-allowed;pointer-events:none}
+.pu-count{font-size:.65rem;background:rgba(0,0,0,.3);border-radius:8px;padding:1px 5px}
+
+/* ===== LEADERBOARD ===== */
+.lb-header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:600px;margin-bottom:14px}
+.lb-title{font-family:'Tajawal',sans-serif;font-size:1.6rem;font-weight:900}
+.lb-list{width:100%;max-width:600px}
+.lb-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid rgba(139,92,246,.13);border-radius:14px;padding:13px 18px;margin-bottom:9px;transition:all .18s;animation:slideIn .3s ease}
+.lb-item.top1{border-color:rgba(245,197,24,.45);background:rgba(245,197,24,.04)}
+.lb-item.top2{border-color:rgba(192,192,192,.35)}
+.lb-item.top3{border-color:rgba(205,127,50,.35)}
+.lb-rank{font-size:1.4rem;min-width:38px;text-align:center}
+.lb-info{flex:1}
+.lb-name{font-weight:700;font-size:1rem}
+.lb-sub{font-size:.75rem;color:var(--text2);margin-top:2px;display:flex;gap:10px}
+.lb-score{font-weight:900;color:var(--gold);font-family:'Tajawal',sans-serif;font-size:1.05rem;text-align:left}
+.lb-pu{font-size:.72rem;color:var(--text2)}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== ADMIN ===== */
+#screen-admin{justify-content:flex-start;padding-top:18px}
+.admin-tabs{display:flex;gap:7px;margin-bottom:20px;width:100%;max-width:700px;background:var(--dark2);border-radius:14px;padding:5px}
+.tab-btn{flex:1;padding:9px;border-radius:10px;border:none;background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .18s}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-content{display:none;width:100%;max-width:700px}
+.tab-content.active{display:block}
+.answers-table{width:100%;border-collapse:collapse}
+.answers-table th{background:var(--dark3);color:var(--text2);font-weight:700;padding:10px;text-align:right;font-size:.8rem}
+.answers-table td{padding:10px;border-bottom:1px solid rgba(139,92,246,.08);font-size:.85rem}
+.answers-table tr:hover td{background:rgba(139,92,246,.04)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700}
+.badge-c{background:rgba(34,197,94,.12);color:#4ade80}
+.badge-w{background:rgba(239,68,68,.1);color:#f87171}
+.badge-d{background:rgba(245,158,11,.1);color:var(--double)}
+.badge-t{background:rgba(236,72,153,.1);color:var(--triple)}
+
+/* ===== NOTIFY ===== */
+.notify{position:fixed;top:18px;right:18px;z-index:999;background:var(--dark2);border:1px solid rgba(139,92,246,.4);border-radius:12px;padding:13px 18px;color:var(--text);font-weight:600;animation:slideIn .3s;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:300px;font-size:.9rem}
+.notify.suc{border-color:rgba(34,197,94,.45)}
+.notify.err{border-color:rgba(239,68,68,.45)}
+
+/* ===== WAIT ===== */
+#screen-wait{justify-content:center}
+.pulse-ring{width:72px;height:72px;border-radius:50%;border:3px solid var(--accent2);margin:0 auto 18px;animation:pulseRing 1.6s infinite;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(139,92,246,.4)}70%{box-shadow:0 0 0 18px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+
+/* share box */
+.share-box{background:var(--dark3);border:1px dashed rgba(139,92,246,.3);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px}
+.share-link{font-size:.82rem;color:var(--accent2);word-break:break-all;margin:8px 0;padding:9px;background:var(--dark);border-radius:8px;border:1px solid rgba(139,92,246,.18)}
+
+@media(max-width:500px){
+  .hero h1{font-size:2.4rem}
+  .opts-2col{grid-template-columns:1fr}
+  .days-grid{grid-template-columns:repeat(4,1fr)}
+  .summary-stats{grid-template-columns:1fr 1fr}
+  .pu-options{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+<div class="app">
+
+<!-- ========= LANDING ========= -->
+<div id="screen-landing" class="screen active">
+  <div class="hero">
+    <div class="logo">⚡ مسابقة</div>
+    <h1>١٠ أسئلة<br><span>كل يوم</span></h1>
+    <p>٣٠ يوم من التحدي — ٣٠ ثانية لكل سؤال<br>استخدم <b style="color:var(--double)">Double</b> و<b style="color:var(--triple)">Triple</b> لمضاعفة نقاطك!</p>
+  </div>
+  <div class="features-row">
+    <span class="feat-chip">🔟 أسئلة يومية</span>
+    <span class="feat-chip">⏱️ ٣٠ ثانية/سؤال</span>
+    <span class="feat-chip" style="color:var(--double)">2️⃣ Double</span>
+    <span class="feat-chip" style="color:var(--triple)">3️⃣ Triple</span>
+    <span class="feat-chip">🏆 لوحة ترتيب</span>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="showScreen('screen-join')">🚀 انضم للمسابقة</button>
+    <button class="btn btn-outline" onclick="showScreen('screen-leaderboard');loadLeaderboard()">📊 لوحة الترتيب</button>
+    <button class="btn btn-outline" onclick="showScreen('screen-admin-login')">🔐 لوحة المشرف</button>
+  </div>
+</div>
+
+<!-- ========= JOIN ========= -->
+<div id="screen-join" class="screen">
+  <div class="logo">⚡ مسابقة</div>
+  <div class="card" style="max-width:420px;text-align:center">
+    <div style="font-size:3.5rem;margin-bottom:12px">🎯</div>
+    <div class="card-title" style="justify-content:center;font-size:1.1rem">سجّل اسمك للمشاركة</div>
+    <input type="text" id="join-name" placeholder="اكتب اسمك هنا..." maxlength="25" onkeypress="if(event.key==='Enter')joinContest()">
+    <button class="btn btn-primary" onclick="joinContest()">ابدأ ⚡</button>
+    <div class="mt12">
+      <button class="btn btn-outline w-full" onclick="showScreen('screen-leaderboard');loadLeaderboard()">📊 الترتيب</button>
+    </div>
+    <div class="mt12 tc">
+      <button class="btn btn-outline btn-sm" onclick="showScreen('screen-landing')">← رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========= WAIT ========= -->
+<div id="screen-wait" class="screen">
+  <div class="card" style="max-width:420px;text-align:center">
+    <div class="pulse-ring">⏳</div>
+    <div class="card-title" style="justify-content:center;font-size:1.2rem" id="wait-title">انتظر أسئلة اليوم</div>
+    <p class="muted" id="wait-msg">الأسئلة لم تُنشر بعد. تفقّد لاحقاً!</p>
+    <div class="btn-row mt20" style="justify-content:center">
+      <button class="btn btn-outline btn-sm" onclick="checkTodayQuiz()">🔄 تحديث</button>
+      <button class="btn btn-outline btn-sm" onclick="showScreen('screen-leaderboard');loadLeaderboard()">📊 الترتيب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========= QUIZ ========= -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-top">
+    <div class="quiz-day-badge" id="quiz-day-badge">اليوم ١</div>
+    <!-- progress -->
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="q-progress-fill" style="width:10%"></div></div>
+      <div class="q-counter" id="q-counter">السؤال ١ من ١٠</div>
+    </div>
+    <!-- powerup -->
+    <div class="pu-select-wrap" id="pu-select-wrap">
+      <div class="pu-select-title">اختر مضاعف النقاط لهذا السؤال:</div>
+      <div class="pu-options">
+        <button class="pu-btn normal-pu selected-pu" id="pu-normal" onclick="selectPU('normal')">
+          <span class="pu-icon">⚡</span><span>عادي</span><span class="pu-txt">×1</span>
+        </button>
+        <button class="pu-btn double-pu" id="pu-double" onclick="selectPU('double')">
+          <span class="pu-icon">🔥</span><span>Double</span><span class="pu-txt">×2 <span class="pu-count" id="pu-d-count">3 متاح</span></span>
+        </button>
+        <button class="pu-btn triple-pu" id="pu-triple" onclick="selectPU('triple')">
+          <span class="pu-icon">💎</span><span>Triple</span><span class="pu-txt">×3 <span class="pu-count" id="pu-t-count">1 متاح</span></span>
+        </button>
+      </div>
+    </div>
+    <!-- timer -->
+    <div class="timer-wrap">
+      <svg viewBox="0 0 160 160"><circle class="t-bg" cx="80" cy="80" r="72"/><circle class="t-bar" id="timer-bar" cx="80" cy="80" r="72"/></svg>
+      <div class="timer-num"><span id="timer-count">30</span><small>ثانية</small></div>
+    </div>
+    <div class="quiz-question" id="quiz-question">جاري التحميل...</div>
+  </div>
+  <div class="options-list" id="options-list"></div>
+  <div id="mini-result-wrap"></div>
+  <div id="next-btn-wrap" style="margin-top:14px;width:100%;max-width:600px"></div>
+</div>
+
+<!-- ========= DAY SUMMARY ========= -->
+<div id="screen-day-summary" class="screen">
+  <div class="card summary-card">
+    <div style="font-size:4rem;margin-bottom:10px" id="sum-icon">🏆</div>
+    <div class="summary-score-big" id="sum-score">0</div>
+    <div class="summary-sub" id="sum-sub">نقطة اليوم</div>
+    <div class="summary-stats">
+      <div class="stat-box"><div class="stat-num" id="sum-correct">0</div><div class="stat-lbl">✅ صحيحة</div></div>
+      <div class="stat-box"><div class="stat-num" id="sum-wrong">0</div><div class="stat-lbl">❌ خاطئة</div></div>
+      <div class="stat-box"><div class="stat-num" id="sum-avg">0</div><div class="stat-lbl">⏱️ متوسط ث</div></div>
+    </div>
+    <div class="pu-used" id="sum-pu"></div>
+    <hr class="divider">
+    <button class="btn btn-primary" onclick="showScreen('screen-leaderboard');loadLeaderboard()">📊 شاهد الترتيب</button>
+    <div class="mt12">
+      <button class="btn btn-outline w-full" onclick="checkTodayQuiz()">🔄 رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========= LEADERBOARD ========= -->
+<div id="screen-leaderboard" class="screen">
+  <div class="lb-header">
+    <div class="lb-title">🏆 الترتيب</div>
+    <button class="btn btn-outline btn-sm" onclick="loadLeaderboard()">🔄</button>
+  </div>
+  <div class="lb-list" id="lb-list"><div class="tc muted">جاري التحميل...</div></div>
+  <div class="btn-row mt20">
+    <button class="btn btn-outline btn-sm" onclick="goBackFromLB()">← رجوع</button>
+  </div>
+</div>
+
+<!-- ========= ADMIN LOGIN ========= -->
+<div id="screen-admin-login" class="screen">
+  <div class="logo">🔐 المشرف</div>
+  <div class="card" style="max-width:380px">
+    <div class="card-title">🔑 كلمة المرور</div>
+    <input type="password" id="admin-pass" placeholder="أدخل كلمة المرور..." onkeypress="if(event.key==='Enter')adminLogin()">
+    <button class="btn btn-primary" onclick="adminLogin()">دخول</button>
+    <div class="mt12 tc muted" style="font-size:.78rem">كلمة المرور الافتراضية: <b>admin123</b></div>
+    <div class="mt12"><button class="btn btn-outline w-full" onclick="showScreen('screen-landing')">← رجوع</button></div>
+  </div>
+</div>
+
+<!-- ========= ADMIN PANEL ========= -->
+<div id="screen-admin" class="screen">
+  <div class="logo" style="margin-bottom:16px">⚙️ لوحة المشرف</div>
+  <div class="admin-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-days',this)">📅 الأيام</button>
+    <button class="tab-btn" onclick="switchTab('tab-answers',this)">📋 الإجابات</button>
+    <button class="tab-btn" onclick="switchTab('tab-lb',this)">🏆 الترتيب</button>
+    <button class="tab-btn" onclick="switchTab('tab-settings',this)">⚙️ الإعدادات</button>
+  </div>
+
+  <!-- TAB: DAYS -->
+  <div id="tab-days" class="tab-content active">
+    <div class="card">
+      <div class="card-title">📅 اختر يوماً</div>
+      <div class="days-grid" id="admin-days-grid"></div>
+    </div>
+    <!-- Day editor -->
+    <div class="card" id="day-editor" style="display:none">
+      <div class="card-title">✏️ اليوم <span id="ed-day-num"></span> — الأسئلة</div>
+      <!-- Questions list -->
+      <div class="q-list" id="ed-q-list"></div>
+      <!-- Single Q editor -->
+      <div id="single-q-editor" style="border-top:1px solid rgba(139,92,246,.15);padding-top:16px;margin-top:4px">
+        <div class="card-title" style="font-size:.9rem">تعديل السؤال <span id="ed-q-num-label"></span></div>
+        <label class="lbl">نص السؤال</label>
+        <textarea id="ed-q-text" placeholder="اكتب السؤال هنا..."></textarea>
+        <label class="lbl">الخيارات</label>
+        <div class="opts-2col">
+          <div class="opt-wrap"><input type="text" id="ed-a" placeholder="الخيار أ"><span class="opt-lbl">أ</span></div>
+          <div class="opt-wrap"><input type="text" id="ed-b" placeholder="الخيار ب"><span class="opt-lbl">ب</span></div>
+          <div class="opt-wrap"><input type="text" id="ed-c" placeholder="الخيار ج"><span class="opt-lbl">ج</span></div>
+          <div class="opt-wrap"><input type="text" id="ed-d" placeholder="الخيار د"><span class="opt-lbl">د</span></div>
+        </div>
+        <label class="lbl">الإجابة الصحيحة</label>
+        <select id="ed-correct"><option value="a">أ</option><option value="b">ب</option><option value="c">ج</option><option value="d">د</option></select>
+        <label class="lbl">مدة الإجابة (ثانية)</label>
+        <input type="number" id="ed-timer" value="30" min="5" max="120">
+        <div class="btn-row">
+          <button class="btn btn-gold btn-sm" onclick="saveQ()">💾 حفظ</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteQ()">🗑️ حذف</button>
+        </div>
+      </div>
+      <hr class="divider">
+      <button class="btn btn-outline btn-sm" onclick="closeDayEditor()">✕ إغلاق</button>
+    </div>
+    <div class="card">
+      <div class="card-title">🔗 رابط المشاركة</div>
+      <div class="share-box">
+        <p class="muted mb12">شارك هذا الرابط مع المتسابقين</p>
+        <div class="share-link" id="admin-share-link">—</div>
+        <button class="btn btn-outline btn-sm" onclick="copyLink()">📋 نسخ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: ANSWERS -->
+  <div id="tab-answers" class="tab-content">
+    <div class="card">
+      <div class="card-title">📋 إجابات المشاركين</div>
+      <div class="mb12">
+        <select id="ans-filter-day" onchange="loadAnswers()">
+          <option value="all">كل الأيام</option>
+        </select>
+        <select id="ans-filter-user" onchange="loadAnswers()" style="margin-top:4px">
+          <option value="all">كل المشاركين</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="answers-table">
+          <thead><tr><th>الاسم</th><th>اليوم</th><th>س</th><th>الإجابة</th><th>نتيجة</th><th>مضاعف</th><th>نقاط</th><th>وقت(ث)</th></tr></thead>
+          <tbody id="answers-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: LB (admin) -->
+  <div id="tab-lb" class="tab-content">
+    <div class="card">
+      <div class="card-title">🏆 الترتيب الكامل</div>
+      <div id="admin-lb-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB: SETTINGS -->
+  <div id="tab-settings" class="tab-content">
+    <div class="card">
+      <div class="card-title">⚙️ الإعدادات</div>
+      <label class="lbl">اسم المسابقة</label>
+      <input type="text" id="st-name" placeholder="اسم المسابقة">
+      <label class="lbl">كلمة مرور جديدة</label>
+      <input type="password" id="st-pass" placeholder="اتركه فارغاً للإبقاء على الحالية">
+      <label class="lbl">عدد الأيام</label>
+      <input type="number" id="st-days" value="30" min="1" max="60">
+      <label class="lbl">عدد Double لكل مشارك</label>
+      <input type="number" id="st-doubles" value="3" min="0" max="20">
+      <label class="lbl">عدد Triple لكل مشارك</label>
+      <input type="number" id="st-triples" value="1" min="0" max="10">
+      <button class="btn btn-primary" onclick="saveSettings()">💾 حفظ</button>
+      <hr class="divider">
+      <button class="btn btn-danger w-full mt12" onclick="resetParticipants()">⚠️ مسح إجابات المشاركين</button>
+      <button class="btn btn-danger w-full mt12" onclick="resetAll()">🚨 مسح كل البيانات</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📤 تصدير</div>
+      <button class="btn btn-outline w-full" onclick="exportData()">⬇️ تنزيل JSON</button>
+    </div>
+  </div>
+
+  <div class="btn-row mt20 mb12">
+    <button class="btn btn-outline btn-sm" onclick="showScreen('screen-leaderboard');loadLeaderboard()">📊 الترتيب</button>
+    <button class="btn btn-danger btn-sm" onclick="showScreen('screen-landing')">خروج</button>
+  </div>
+</div>
+
+</div><!-- .app -->
+
+<script>
+// ===== STORAGE =====
+const DB = {
+  get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+};
+
+// ===== STATE =====
+let settings = DB.get('qs2_settings',{name:'مسابقة الذكاء',pass:'admin123',days:30,doubles:3,triples:1});
+// questions: {day: [10 questions]} each q: {text, opts:{a,b,c,d}, correct, timer}
+let questions = DB.get('qs2_questions',{});
+// participants: [{name, powerups:{doubles_left, triples_left}, days:{day: {questions:[{choice,correct,timeTaken,multiplier,pts}], totalPts, done}}}]
+let participants = DB.get('qs2_participants',[]);
+let currentUser = null;
+let currentDay = null;
+let currentQIndex = 0;
+let currentDayQs = [];
+let selectedPU = 'normal';
+let timerInterval = null;
+let startTime = 0;
+let editingDay = null;
+let editingQIdx = null;
+
+// ===== UTILS =====
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function notify(msg,type=''){
+  const n=document.createElement('div');n.className=`notify ${type}`;n.textContent=msg;
+  document.body.appendChild(n);setTimeout(()=>n.remove(),3000);
+}
+function saveAll(){
+  DB.set('qs2_settings',settings);
+  DB.set('qs2_questions',questions);
+  DB.set('qs2_participants',participants);
+}
+function todayDay(){
+  const s=DB.get('qs2_start','');
+  if(!s)return null;
+  const diff=Math.floor((Date.now()-new Date(s))/86400000)+1;
+  return Math.min(Math.max(diff,1),settings.days);
+}
+function getUser(name){return participants.find(p=>p.name.toLowerCase()===name.toLowerCase())}
+function qs(day){return questions[day]||[]}
+function dayComplete(day){return qs(day).length===10&&qs(day).every(q=>q.text&&q.opts.a&&q.opts.b)}
+
+// ===== ADMIN =====
+function adminLogin(){
+  settings=DB.get('qs2_settings',settings);
+  if(document.getElementById('admin-pass').value===settings.pass){
+    document.getElementById('admin-pass').value='';
+    showScreen('screen-admin');
+    renderAdminDays();
+    loadAnswers();
+    loadAdminLB();
+    document.getElementById('st-name').value=settings.name;
+    document.getElementById('st-days').value=settings.days;
+    document.getElementById('st-doubles').value=settings.doubles??3;
+    document.getElementById('st-triples').value=settings.triples??1;
+    updateAdminShareLink();
+  }else{notify('كلمة المرور خاطئة!','err')}
+}
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='tab-answers')loadAnswers();
+  if(id==='tab-lb')loadAdminLB();
+}
+function renderAdminDays(){
+  questions=DB.get('qs2_questions',{});
+  const grid=document.getElementById('admin-days-grid');
+  const today=todayDay();
+  grid.innerHTML='';
+  for(let d=1;d<=settings.days;d++){
+    const qs2=qs(d);
+    const filled=qs2.filter(q=>q.text).length;
+    const full=dayComplete(d);
+    const partial=filled>0&&!full;
+    const btn=document.createElement('button');
+    btn.className=`day-btn${full?' has-q':partial?' partial-q':''}${d===today?' today-d':''}`;
+    btn.innerHTML=`<div class="day-num">${d}</div><div class="day-qcount">${filled}/10 سؤال</div><div class="day-dot"></div>`;
+    btn.onclick=()=>openDayEditor(d);
+    grid.appendChild(btn);
+  }
+}
+function openDayEditor(day){
+  editingDay=day;
+  editingQIdx=0;
+  if(!questions[day]){
+    questions[day]=Array.from({length:10},()=>({text:'',opts:{a:'',b:'',c:'',d:''},correct:'a',timer:30}));
+    saveAll();
+  }
+  document.getElementById('ed-day-num').textContent=day;
+  document.getElementById('day-editor').style.display='';
+  renderQList();
+  loadQEditor(0);
+  document.getElementById('day-editor').scrollIntoView({behavior:'smooth'});
+}
+function renderQList(){
+  const list=document.getElementById('ed-q-list');
+  list.innerHTML='';
+  (questions[editingDay]||[]).forEach((q,i)=>{
+    const done=q.text&&q.opts.a;
+    const item=document.createElement('div');
+    item.className=`q-list-item${i===editingQIdx?' active':''}`;
+    item.innerHTML=`<div class="qnum">${i+1}</div><div class="qtitle">${q.text||'(فارغ)'}</div><span class="qstatus ${done?'q-done':'q-empty'}">${done?'✓':'—'}</span>`;
+    item.onclick=()=>{editingQIdx=i;renderQList();loadQEditor(i)};
+    list.appendChild(item);
+  });
+}
+function loadQEditor(idx){
+  const q=(questions[editingDay]||[])[idx]||{};
+  document.getElementById('ed-q-num-label').textContent=`(${idx+1})`;
+  document.getElementById('ed-q-text').value=q.text||'';
+  document.getElementById('ed-a').value=q.opts?.a||'';
+  document.getElementById('ed-b').value=q.opts?.b||'';
+  document.getElementById('ed-c').value=q.opts?.c||'';
+  document.getElementById('ed-d').value=q.opts?.d||'';
+  document.getElementById('ed-correct').value=q.correct||'a';
+  document.getElementById('ed-timer').value=q.timer||30;
+}
+function saveQ(){
+  if(!editingDay)return;
+  const text=document.getElementById('ed-q-text').value.trim();
+  const a=document.getElementById('ed-a').value.trim();
+  const b=document.getElementById('ed-b').value.trim();
+  if(!text||!a||!b){notify('أكمل السؤال والخيارات الأساسية!','err');return}
+  if(!questions[editingDay])questions[editingDay]=Array.from({length:10},()=>({text:'',opts:{a:'',b:'',c:'',d:''},correct:'a',timer:30}));
+  questions[editingDay][editingQIdx]={
+    text,
+    opts:{a,b,c:document.getElementById('ed-c').value.trim(),d:document.getElementById('ed-d').value.trim()},
+    correct:document.getElementById('ed-correct').value,
+    timer:parseInt(document.getElementById('ed-timer').value)||30
+  };
+  if(!DB.get('qs2_start',''))DB.set('qs2_start',new Date().toISOString().slice(0,10));
+  saveAll();
+  renderAdminDays();
+  renderQList();
+  // Auto go next
+  if(editingQIdx<9){editingQIdx++;renderQList();loadQEditor(editingQIdx)}
+  notify('✅ تم الحفظ','suc');
+}
+function deleteQ(){
+  if(!editingDay)return;
+  questions[editingDay][editingQIdx]={text:'',opts:{a:'',b:'',c:'',d:''},correct:'a',timer:30};
+  saveAll();renderAdminDays();renderQList();loadQEditor(editingQIdx);
+  notify('🗑️ تم الحذف');
+}
+function closeDayEditor(){document.getElementById('day-editor').style.display='none';editingDay=null}
+function saveSettings(){
+  const n=document.getElementById('st-name').value.trim();
+  const p=document.getElementById('st-pass').value;
+  const d=parseInt(document.getElementById('st-days').value);
+  const dbl=parseInt(document.getElementById('st-doubles').value);
+  const trp=parseInt(document.getElementById('st-triples').value);
+  if(n)settings.name=n;
+  if(p)settings.pass=p;
+  if(d)settings.days=d;
+  if(!isNaN(dbl))settings.doubles=dbl;
+  if(!isNaN(trp))settings.triples=trp;
+  saveAll();renderAdminDays();notify('✅ تم الحفظ','suc');
+}
+function resetParticipants(){
+  if(!confirm('مسح كل إجابات المشاركين؟'))return;
+  participants=[];saveAll();notify('تم المسح');loadAnswers();
+}
+function resetAll(){
+  if(!confirm('مسح كل البيانات بما فيها الأسئلة؟'))return;
+  participants=[];questions={};DB.set('qs2_start','');saveAll();renderAdminDays();notify('تم المسح الكامل');
+}
+function exportData(){
+  const b=new Blob([JSON.stringify({settings,questions,participants},null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='quiz_data.json';a.click();
+}
+function updateAdminShareLink(){
+  const url=window.location.href.split('?')[0].split('#')[0]+'#join';
+  document.getElementById('admin-share-link').textContent=url;
+}
+function copyLink(){
+  const url=window.location.href.split('?')[0].split('#')[0]+'#join';
+  navigator.clipboard.writeText(url).then(()=>notify('✅ تم نسخ الرابط','suc')).catch(()=>{
+    const t=document.getElementById('admin-share-link');
+    const r=document.createRange();r.selectNode(t);
+    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+    document.execCommand('copy');notify('✅ تم نسخ الرابط','suc');
+  });
+}
+function loadAnswers(){
+  participants=DB.get('qs2_participants',[]);
+  questions=DB.get('qs2_questions',{});
+  const dayF=document.getElementById('ans-filter-day')?.value||'all';
+  const userF=document.getElementById('ans-filter-user')?.value||'all';
+  // populate selects
+  const dayS=document.getElementById('ans-filter-day');
+  const prev=dayS.value;
+  dayS.innerHTML='<option value="all">كل الأيام</option>';
+  for(let d=1;d<=settings.days;d++){if(qs(d).length)dayS.innerHTML+=`<option value="${d}"${prev==d?' selected':''}>يوم ${d}</option>`}
+  const userS=document.getElementById('ans-filter-user');
+  const prevU=userS.value;
+  userS.innerHTML='<option value="all">كل المشاركين</option>';
+  participants.forEach(p=>{userS.innerHTML+=`<option value="${p.name}"${prevU===p.name?' selected':''}>${p.name}</option>`});
+  const rows=[];
+  participants.forEach(p=>{
+    Object.entries(p.days||{}).forEach(([day,dayData])=>{
+      if(dayF!=='all'&&day!==dayF)return;
+      if(userF!=='all'&&p.name!==userF)return;
+      (dayData.questions||[]).forEach((ans,qi)=>{
+        rows.push({name:p.name,day,qi:qi+1,choice:ans.choice,correct:ans.correct,multiplier:ans.multiplier||'normal',pts:ans.pts||0,time:ans.timeTaken});
+      });
+    });
+  });
+  const qletters={a:'أ',b:'ب',c:'ج',d:'د'};
+  document.getElementById('answers-body').innerHTML=rows.map(r=>`
+    <tr>
+      <td><b>${r.name}</b></td><td>يوم ${r.day}</td><td>${r.qi}</td>
+      <td>${r.choice?qletters[r.choice]||r.choice:'—'}</td>
+      <td>${r.correct?'<span class="badge badge-c">✓</span>':'<span class="badge badge-w">✗</span>'}</td>
+      <td>${r.multiplier==='triple'?'<span class="badge badge-t">Triple×3</span>':r.multiplier==='double'?'<span class="badge badge-d">Double×2</span>':'×1'}</td>
+      <td><b>${r.pts}</b></td><td>${r.time?.toFixed(1)||'—'}</td>
+    </tr>
+  `).join('')||'<tr><td colspan="8" class="tc muted" style="padding:18px">لا توجد بيانات</td></tr>';
+}
+function loadAdminLB(){
+  participants=DB.get('qs2_participants',[]);
+  questions=DB.get('qs2_questions',{});
+  const data=buildLB();
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('admin-lb-list').innerHTML=data.length===0
+    ?'<div class="tc muted">لا يوجد مشاركون</div>'
+    :data.map((d,i)=>`
+    <div class="lb-item ${i===0?'top1':i===1?'top2':i===2?'top3':''}">
+      <div class="lb-rank">${medals[i]||(i+1)}</div>
+      <div class="lb-info"><div class="lb-name">${d.name}</div>
+      <div class="lb-sub"><span>✅ ${d.correct}</span><span>📅 ${d.daysPlayed} يوم</span></div></div>
+      <div class="lb-score">${d.score}<br><span class="lb-pu">🔥${d.doublesUsed} 💎${d.triplesUsed}</span></div>
+    </div>`).join('');
+}
+
+// ===== PARTICIPANT =====
+function joinContest(){
+  const name=document.getElementById('join-name').value.trim();
+  if(!name){notify('الرجاء إدخال اسمك!','err');return}
+  participants=DB.get('qs2_participants',[]);
+  settings=DB.get('qs2_settings',settings);
+  let user=getUser(name);
+  if(!user){
+    user={name,powerups:{doubles_left:settings.doubles??3,triples_left:settings.triples??1},days:{}};
+    participants.push(user);DB.set('qs2_participants',participants);
+  }
+  currentUser=user;
+  DB.set('qs2_current_user',name);
+  checkTodayQuiz();
+}
+
+function checkTodayQuiz(){
+  participants=DB.get('qs2_participants',[]);
+  questions=DB.get('qs2_questions',{});
+  settings=DB.get('qs2_settings',settings);
+  const uname=currentUser?.name||DB.get('qs2_current_user',null);
+  if(!uname){showScreen('screen-join');return}
+  currentUser=getUser(uname);
+  if(!currentUser){showScreen('screen-join');return}
+  const today=todayDay();
+  if(!today){
+    showScreen('screen-wait');
+    document.getElementById('wait-title').textContent='المسابقة لم تبدأ بعد';
+    document.getElementById('wait-msg').textContent='انتظر حتى ينشر المشرف الأسئلة.';
+    return;
+  }
+  const dayQs=qs(today);
+  if(!dayQs.length||!dayQs[0].text){
+    showScreen('screen-wait');
+    document.getElementById('wait-title').textContent=`اليوم ${today} — انتظر الأسئلة`;
+    document.getElementById('wait-msg').textContent='أسئلة اليوم لم تُنشر بعد. تفقّد لاحقاً!';
+    return;
+  }
+  // Check if already done today
+  const dayData=currentUser.days?.[today];
+  if(dayData?.done){showDaySummary(today,dayData);return}
+  startDayQuiz(today,dayQs);
+}
+
+function startDayQuiz(day,dayQs){
+  currentDay=day;
+  currentDayQs=dayQs;
+  currentQIndex=0;
+  showScreen('screen-quiz');
+  showQuestion(0);
+}
+
+function showQuestion(idx){
+  clearInterval(timerInterval);
+  selectedPU='normal';
+  const q=currentDayQs[idx];
+  const total=currentDayQs.length;
+  // Progress
+  document.getElementById('q-progress-fill').style.width=`${((idx)/total)*100}%`;
+  document.getElementById('q-counter').textContent=`السؤال ${idx+1} من ${total}`;
+  document.getElementById('quiz-day-badge').textContent=`اليوم ${currentDay}`;
+  document.getElementById('quiz-question').textContent=q.text;
+  document.getElementById('mini-result-wrap').innerHTML='';
+  document.getElementById('next-btn-wrap').innerHTML='';
+  // PU
+  const pu=currentUser.powerups||{doubles_left:0,triples_left:0};
+  renderPUSelect(pu);
+  // Options
+  const letters=['a','b','c','d'];
+  const labels=['أ','ب','ج','د'];
+  const list=document.getElementById('options-list');
+  list.innerHTML='';
+  letters.forEach((l,i)=>{
+    if(!q.opts[l])return;
+    const btn=document.createElement('div');
+    btn.className='opt-choice';
+    btn.innerHTML=`<div class="opt-letter">${labels[i]}</div><div>${q.opts[l]}</div>`;
+    btn.onclick=()=>selectAnswer(l,q,btn);
+    list.appendChild(btn);
+  });
+  startTimer(q.timer||30,q);
+}
+
+function renderPUSelect(pu){
+  const dLeft=pu.doubles_left??0;
+  const tLeft=pu.triples_left??0;
+  document.getElementById('pu-d-count').textContent=`${dLeft} متاح`;
+  document.getElementById('pu-t-count').textContent=`${tLeft} متاح`;
+  document.getElementById('pu-double').classList.toggle('used-pu',dLeft<=0);
+  document.getElementById('pu-triple').classList.toggle('used-pu',tLeft<=0);
+  ['normal','double','triple'].forEach(p=>{
+    document.getElementById(`pu-${p}`).classList.toggle('selected-pu',selectedPU===p);
+  });
+}
+
+function selectPU(type){
+  const pu=currentUser.powerups||{doubles_left:0,triples_left:0};
+  if(type==='double'&&(pu.doubles_left??0)<=0)return;
+  if(type==='triple'&&(pu.triples_left??0)<=0)return;
+  selectedPU=type;
+  renderPUSelect(pu);
+}
+
+function startTimer(secs,q){
+  clearInterval(timerInterval);
+  let left=secs;
+  startTime=Date.now();
+  const bar=document.getElementById('timer-bar');
+  const cnt=document.getElementById('timer-count');
+  const C=452;
+  function upd(){
+    const pct=left/secs;
+    bar.style.strokeDashoffset=C*(1-pct);
+    cnt.textContent=left;
+    bar.style.stroke=pct>0.5?'var(--gold)':pct>0.25?'var(--orange)':'var(--red)';
+  }
+  upd();
+  timerInterval=setInterval(()=>{left--;upd();if(left<=0){clearInterval(timerInterval);timeOut(q)}},1000);
+}
+
+function selectAnswer(choice,q,btnEl){
+  clearInterval(timerInterval);
+  const timeTaken=(Date.now()-startTime)/1000;
+  const correct=choice===q.correct;
+  // disable all
+  document.querySelectorAll('.opt-choice').forEach(b=>{b.classList.add('disabled');b.onclick=null});
+  // highlight
+  const letters=['a','b','c','d'];
+  document.querySelectorAll('.opt-choice').forEach((b,i)=>{
+    const l=letters[i];
+    if(!l||!q.opts[l])return;
+    if(l===q.correct)b.classList.add('correct');
+    else if(b===btnEl&&!correct)b.classList.add('wrong');
+  });
+  // calc pts
+  const mult=selectedPU==='triple'?3:selectedPU==='double'?2:1;
+  const timer=q.timer||30;
+  const speedBonus=correct?Math.max(0,Math.round((1-timeTaken/timer)*30)):0;
+  const base=correct?100:0;
+  const pts=(base+speedBonus)*mult;
+  // deduct PU
+  if(correct||true){ // deduct even if wrong (used the powerup)
+    if(selectedPU==='double'&&currentUser.powerups.doubles_left>0)currentUser.powerups.doubles_left--;
+    if(selectedPU==='triple'&&currentUser.powerups.triples_left>0)currentUser.powerups.triples_left--;
+  }
+  saveAnswer(choice,correct,timeTaken,selectedPU,pts);
+  showMiniResult(correct,pts,q,choice,selectedPU);
+}
+
+function timeOut(q){
+  document.querySelectorAll('.opt-choice').forEach(b=>{b.classList.add('disabled');b.onclick=null});
+  const letters=['a','b','c','d'];
+  document.querySelectorAll('.opt-choice').forEach((b,i)=>{
+    const l=letters[i];if(l&&q.opts[l]&&l===q.correct)b.classList.add('correct');
+  });
+  if(selectedPU==='double'&&currentUser.powerups.doubles_left>0)currentUser.powerups.doubles_left--;
+  if(selectedPU==='triple'&&currentUser.powerups.triples_left>0)currentUser.powerups.triples_left--;
+  saveAnswer(null,false,q.timer||30,selectedPU,0);
+  showMiniResult(false,0,q,null,selectedPU);
+}
+
+function saveAnswer(choice,correct,timeTaken,multiplier,pts){
+  participants=DB.get('qs2_participants',[]);
+  const u=participants.find(p=>p.name===currentUser.name);
+  if(!u)return;
+  if(!u.days[currentDay])u.days[currentDay]={questions:[],totalPts:0,done:false};
+  u.days[currentDay].questions.push({choice,correct,timeTaken,multiplier,pts});
+  u.powerups=currentUser.powerups;
+  currentUser=u;
+  DB.set('qs2_participants',participants);
+}
+
+function showMiniResult(correct,pts,q,choice,pu){
+  const wrap=document.getElementById('mini-result-wrap');
+  const puLabel=pu==='triple'?'Triple ×3':pu==='double'?'Double ×2':'×1';
+  wrap.innerHTML=`
+    <div class="mini-result ${correct?'correct-r':'wrong-r'}">
+      <div class="mr-icon">${correct?'✅':'❌'}</div>
+      <div>
+        <div class="mr-pts">+${pts} نقطة <small style="font-size:.8rem;color:var(--text2)">(${puLabel})</small></div>
+        <div class="mr-msg">${correct?`أحسنت! وقتك: ${((Date.now()-startTime)/1000).toFixed(1)||'—'}ث`:`الإجابة الصحيحة: ${q.opts[q.correct]}`}</div>
+      </div>
+    </div>`;
+  // Next button
+  const nWrap=document.getElementById('next-btn-wrap');
+  const isLast=currentQIndex>=currentDayQs.length-1;
+  nWrap.innerHTML=`<button class="btn btn-primary" onclick="${isLast?'finishDay()':'nextQuestion()'}">${isLast?'🏁 انتهى اليوم!':'التالي →'}</button>`;
+}
+
+function nextQuestion(){
+  currentQIndex++;
+  showQuestion(currentQIndex);
+}
+
+function finishDay(){
+  participants=DB.get('qs2_participants',[]);
+  const u=participants.find(p=>p.name===currentUser.name);
+  if(u&&u.days[currentDay]){
+    u.days[currentDay].done=true;
+    u.days[currentDay].totalPts=u.days[currentDay].questions.reduce((s,a)=>s+a.pts,0);
+    currentUser=u;
+    DB.set('qs2_participants',participants);
+  }
+  showDaySummary(currentDay,currentUser.days[currentDay]);
+}
+
+function showDaySummary(day,dayData){
+  showScreen('screen-day-summary');
+  const qs2=dayData.questions||[];
+  const totalPts=dayData.totalPts||qs2.reduce((s,a)=>s+a.pts,0);
+  const correct=qs2.filter(a=>a.correct).length;
+  const wrong=qs2.length-correct;
+  const avgTime=qs2.length>0?(qs2.reduce((s,a)=>s+(a.timeTaken||0),0)/qs2.length).toFixed(1):0;
+  const doublesUsed=qs2.filter(a=>a.multiplier==='double').length;
+  const triplesUsed=qs2.filter(a=>a.multiplier==='triple').length;
+  document.getElementById('sum-icon').textContent=correct>=8?'🏆':correct>=5?'🎯':'😅';
+  document.getElementById('sum-score').textContent=totalPts;
+  document.getElementById('sum-sub').textContent=`نقطة اليوم ${day} — ${correct} من ${qs2.length} إجابة صحيحة`;
+  document.getElementById('sum-correct').textContent=correct;
+  document.getElementById('sum-wrong').textContent=wrong;
+  document.getElementById('sum-avg').textContent=avgTime;
+  const puWrap=document.getElementById('sum-pu');
+  puWrap.innerHTML='';
+  if(doublesUsed)puWrap.innerHTML+=`<span class="pu-chip" style="background:rgba(245,158,11,.12);color:var(--double);border:1px solid rgba(245,158,11,.3)">🔥 استخدمت Double ${doublesUsed}×</span>`;
+  if(triplesUsed)puWrap.innerHTML+=`<span class="pu-chip" style="background:rgba(236,72,153,.12);color:var(--triple);border:1px solid rgba(236,72,153,.3)">💎 استخدمت Triple ${triplesUsed}×</span>`;
+  const pu=currentUser?.powerups||{};
+  if((pu.doubles_left??0)>0||( pu.triples_left??0)>0){
+    puWrap.innerHTML+=`<span class="pu-chip" style="background:var(--dark3);color:var(--text2);border:1px solid rgba(255,255,255,.1)">متبقي: 🔥${pu.doubles_left??0} 💎${pu.triples_left??0}</span>`;
+  }
+}
+
+// ===== LEADERBOARD =====
+function buildLB(){
+  return participants.map(p=>{
+    let score=0,correct=0,daysPlayed=0,doublesUsed=0,triplesUsed=0;
+    Object.entries(p.days||{}).forEach(([day,dd])=>{
+      if(!dd.done)return;
+      daysPlayed++;
+      (dd.questions||[]).forEach(a=>{
+        if(a.correct)correct++;
+        score+=a.pts||0;
+        if(a.multiplier==='double')doublesUsed++;
+        if(a.multiplier==='triple')triplesUsed++;
+      });
+    });
+    return{name:p.name,score,correct,daysPlayed,doublesUsed,triplesUsed};
+  }).sort((a,b)=>b.score-a.score||b.correct-a.correct);
+}
+
+function loadLeaderboard(){
+  participants=DB.get('qs2_participants',[]);
+  questions=DB.get('qs2_questions',{});
+  const data=buildLB();
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('lb-list').innerHTML=data.length===0
+    ?'<div class="tc muted" style="padding:28px">لا يوجد مشاركون بعد</div>'
+    :data.map((d,i)=>`
+    <div class="lb-item ${i===0?'top1':i===1?'top2':i===2?'top3':''}">
+      <div class="lb-rank">${medals[i]||(i+1)}</div>
+      <div class="lb-info">
+        <div class="lb-name">${d.name}</div>
+        <div class="lb-sub"><span>✅ ${d.correct} صحيحة</span><span>📅 ${d.daysPlayed} يوم</span></div>
+      </div>
+      <div class="lb-score">${d.score}<br><span class="lb-pu">🔥${d.doublesUsed} 💎${d.triplesUsed}</span></div>
+    </div>`).join('');
+}
+
+function goBackFromLB(){
+  if(currentUser)checkTodayQuiz();
+  else showScreen('screen-join');
+}
+
+// ===== INIT =====
+function init(){
+  settings=DB.get('qs2_settings',{name:'مسابقة الذكاء',pass:'admin123',days:30,doubles:3,triples:1});
+  questions=DB.get('qs2_questions',{});
+  participants=DB.get('qs2_participants',[]);
+  if(window.location.hash==='#join'){
+    const u=DB.get('qs2_current_user',null);
+    if(u){currentUser=getUser(u);if(currentUser){checkTodayQuiz();return}}
+    showScreen('screen-join');return;
+  }
+  if(window.location.hash==='#leaderboard'){showScreen('screen-leaderboard');loadLeaderboard();return}
+  const u=DB.get('qs2_current_user',null);
+  if(u){currentUser=getUser(u)}
+  showScreen('screen-landing');
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
